@@ -1,0 +1,74 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-brand-50: #eef7f6;
+  --color-brand-100: #d5ece9;
+  --color-brand-200: #a9d8d2;
+  --color-brand-500: #1f8a7e;
+  --color-brand-600: #16736a;
+  --color-brand-700: #115c55;
+  --color-brand-800: #0d4743;
+  --color-brand-900: #0a3532;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-zinc-50 text-zinc-900 antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Markdown answers from the AI assistant */
+.prose-erp h1,
+.prose-erp h2,
+.prose-erp h3 {
+  @apply mt-2 mb-2 font-semibold text-zinc-900;
+}
+.prose-erp h3 {
+  @apply text-sm;
+}
+.prose-erp p {
+  @apply my-2;
+}
+.prose-erp ul {
+  @apply my-2 list-disc pl-5;
+}
+.prose-erp ol {
+  @apply my-2 list-decimal pl-5;
+}
+.prose-erp table {
+  @apply my-2 w-full border-collapse text-xs;
+}
+.prose-erp th,
+.prose-erp td {
+  @apply border border-zinc-200 px-2 py-1 text-left;
+}
+.prose-erp th {
+  @apply bg-zinc-50 font-medium;
+}
+.prose-erp strong {
+  @apply font-semibold;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
